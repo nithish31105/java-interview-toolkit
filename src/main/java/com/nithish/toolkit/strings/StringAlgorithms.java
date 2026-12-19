@@ -1,5 +1,6 @@
 package com.nithish.toolkit.strings;
 
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -34,11 +35,15 @@ public final class StringAlgorithms {
         return counts;
     }
 
-    /** Checks whether two strings contain the same letters, ignoring whitespace and case. */
+    /** Checks whether two strings contain the same characters, ignoring whitespace and case. */
     public static boolean areAnagrams(String first, String second) {
         Objects.requireNonNull(first, "first");
         Objects.requireNonNull(second, "second");
-        return normalized(first).equals(normalized(second));
+        char[] firstChars = normalized(first).toCharArray();
+        char[] secondChars = normalized(second).toCharArray();
+        Arrays.sort(firstChars);
+        Arrays.sort(secondChars);
+        return Arrays.equals(firstChars, secondChars);
     }
 
     /** Returns the first character that occurs exactly once, or an empty result. */
